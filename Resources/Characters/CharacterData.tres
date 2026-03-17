@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="CharacterData" format=3 uid="uid://bwhywtx7i4cqi"]
+
+[ext_resource type="Script" uid="uid://b701spf0okq0o" path="res://Resources/Characters/characterData.gd" id="1_ca84a"]
+
+[resource]
+script = ExtResource("1_ca84a")
+display_name = "Unnamed_hero"

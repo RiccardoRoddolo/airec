@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b5b68now310bv"]
+
+[ext_resource type="PackedScene" uid="uid://csu6c27nhyyu7" path="res://scenes/level/level.tscn" id="1_ii55j"]
+[ext_resource type="PackedScene" uid="uid://cbhk3oqtqfied" path="res://scenes/player/player.tscn" id="2_5m258"]
+[ext_resource type="PackedScene" uid="uid://cvftkj57rrv7d" path="res://scenes/characters/playable_character.tscn" id="3_628vv"]
+
+[node name="Main" type="Node" unique_id=1840996978]
+
+[node name="Level" parent="." unique_id=892358601 instance=ExtResource("1_ii55j")]
+
+[node name="Player" parent="." unique_id=870287709 instance=ExtResource("2_5m258")]
+
+[node name="Character" parent="." unique_id=302305012 instance=ExtResource("3_628vv")]

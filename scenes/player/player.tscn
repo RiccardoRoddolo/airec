@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cbhk3oqtqfied"]
+
+[ext_resource type="Script" uid="uid://b3pm56kre4kba" path="res://scripts/player/player_camera.gd" id="1_8afob"]
+[ext_resource type="Script" uid="uid://daeyyiqgup26k" path="res://scripts/player/interaction_cast.gd" id="2_dovo2"]
+[ext_resource type="PackedScene" uid="uid://bybnvbhtfhtj7" path="res://scenes/UI/UI.tscn" id="2_gmlin"]
+
+[node name="Player" type="Node3D" unique_id=870287709]
+
+[node name="Camera" type="Camera3D" parent="." unique_id=109196355]
+script = ExtResource("1_8afob")
+
+[node name="UI" parent="Camera" unique_id=1559054194 instance=ExtResource("2_gmlin")]
+
+[node name="InteractionCast" type="RayCast3D" parent="." unique_id=608552528]
+script = ExtResource("2_dovo2")
