@@ -7,7 +7,7 @@ var debug_info
 func _ready() -> void:
     visible = false
 
-    global.debug = self
+    Global.debug = self
 
 func _input(event: InputEvent) -> void:
     if event.is_action_pressed("debug"):

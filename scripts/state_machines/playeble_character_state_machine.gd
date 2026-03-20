@@ -18,7 +18,7 @@ func _ready():
 			push_warning("Child node '%s' is not a State." % child.name)
 
 	CURRENT_STATE.enter(CHARACTER)
-	global.debug.add_debug_info("Current State", CURRENT_STATE.name)
+	Global.debug.add_debug_info("Current State", CURRENT_STATE.name)
 
 func _process(delta: float) -> void:
 	CURRENT_STATE.update(delta, CHARACTER)

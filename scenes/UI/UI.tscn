@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bybnvbhtfhtj7"]
 
 [ext_resource type="Script" uid="uid://ballka70dxx6j" path="res://scripts/UI/debug_panel.gd" id="1_0wsoe"]
+[ext_resource type="Script" uid="uid://shwn33xfjx6k" path="res://scripts/UI/UI_manager.gd" id="1_thnqs"]
+[ext_resource type="PackedScene" uid="uid://dehrwhg7vx0ou" path="res://scenes/UI/inventory.tscn" id="2_n6wm8"]
 
 [node name="UI" type="Control" unique_id=1559054194]
 layout_mode = 3
@@ -9,6 +11,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_thnqs")
 
 [node name="DebugPanel" type="Panel" parent="." unique_id=1706102288]
 visible = false
@@ -30,3 +33,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Inventory" parent="." unique_id=1781554852 instance=ExtResource("2_n6wm8")]
+visible = false
+layout_mode = 1

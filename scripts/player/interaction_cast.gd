@@ -1,7 +1,7 @@
 extends RayCast3D
 
 func _ready() -> void:
-	global.debug.add_debug_info("Selected characters", global.character_selected)
+	Global.debug.add_debug_info("Selected characters", Global.character_selected)
 
 func _physics_process(delta: float) -> void:
 	var camera = get_viewport().get_camera_3d()
@@ -22,24 +22,24 @@ func _input(event: InputEvent) -> void:
 			var collider = get_collider()
 
 			if collider is Interactable:
-				if collider is PlayableCharacter and collider not in global.character_selected:
-					global.character_selected.append(collider)
+				if collider is PlayableCharacter and collider not in Global.character_selected:
+					Global.character_selected.append(collider)
 			else:
-				global.character_selected.clear()
+				Global.character_selected.clear()
 
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed and global.character_selected.size() > 0:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and event.pressed and Global.character_selected.size() > 0:
 		var raycast = _get_target_position()
 
 		if raycast:
-			for character in global.character_selected:
+			for character in Global.character_selected:
 				character.has_target = true
 				character.target_pos = raycast.position
 
 func _get_target_position(ray_collision_mask: int = 0xFFFFFFFF) -> Dictionary:
-	var mouse_pos = global.camera.get_viewport().get_mouse_position()
-	var ray_origin = global.camera.project_ray_origin(mouse_pos)
-	var ray_end = ray_origin + global.camera.project_ray_normal(mouse_pos) * 100.0
-	var space_state = global.camera.get_world_3d().direct_space_state
+	var mouse_pos = Global.camera.get_viewport().get_mouse_position()
+	var ray_origin = Global.camera.project_ray_origin(mouse_pos)
+	var ray_end = ray_origin + Global.camera.project_ray_normal(mouse_pos) * 100.0
+	var space_state = Global.camera.get_world_3d().direct_space_state
 	var query = PhysicsRayQueryParameters3D.new()
 
 	query.from = ray_origin

@@ -7,7 +7,6 @@ extends Interactable
 @export var SPEED := 5.0
 
 var has_target := false
-
 var target_pos: Vector3
 
 func _ready():
@@ -35,3 +34,7 @@ func _physics_process(delta: float) -> void:
 		rotation.y = move_toward(rotation.y, target_rotation, ROTATION_SPEED * delta)
 
 	move_and_slide()
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("inventory"):
+		Signals.toggle_inventory.emit()

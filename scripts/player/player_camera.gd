@@ -11,7 +11,7 @@ extends Camera3D
 
 func _ready() -> void:
     rotation_degrees.x = STARTING_CAMERA_TILT
-    global.camera = self
+    Global.camera = self
 
 func _process(delta: float) -> void:
     var movement = Vector3.ZERO
